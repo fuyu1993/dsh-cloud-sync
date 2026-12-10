@@ -1,8 +1,13 @@
 # Publish @fuyu1993/dsh-cloud-sync to npm from a pushed tag.
+#
 # Trusted Publishing (OIDC) is preferred: no OTP and no long-lived secret. Until
 # the package registers this repository as its Trusted Publisher on npmjs, the
 # job falls back to the repository secret NPM_TOKEN (a granular automation token
 # with read and write on the @fuyu1993 scope).
+#
+# Running `node --test` first means a tag never publishes code the suite
+# rejects, and the version guard makes a re-pushed tag a no-op instead of a red
+# run: the same version is published once.
 name: publish
 
 on:
@@ -25,6 +30,18 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - run: npm install -g npm@latest
       - run: node --test
-      - run: npm publish --access public --provenance
+      - id: guard
+        run: |
+          set -euo pipefail
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already on the registry; nothing to publish"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.guard.outputs.publish == 'true'
+        run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN || secrets.npm_token }}
