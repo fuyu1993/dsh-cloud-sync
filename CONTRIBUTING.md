@@ -11,7 +11,9 @@ tag pushed with the version unpublished.
    `publish` workflow do it by pushing the tag (step 3), or publish locally
    with `npm publish --access public` after `npm login --registry=https://registry.npmjs.org/`.
    The workflow needs either this repository registered as the package's
-   Trusted Publisher on npmjs, or the `NPM_TOKEN` repository secret.
+   Trusted Publisher on npmjs, or the `NPM_TOKEN` repository secret, and then
+   the repository variable `NPM_PUBLISH_ENABLED=true`. Until both exist it skips
+   its publish step, so a tag never fails for missing credentials.
 3. Tag and push the tag: `git tag -a v<version> -m "v<version>" && git push origin v<version>`.
    When the workflow owns publishing, this step must come before the version
    exists on the registry; when publishing locally, it comes after. The workflow

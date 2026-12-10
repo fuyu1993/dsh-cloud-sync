@@ -41,7 +41,12 @@ jobs:
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
-      - if: steps.guard.outputs.publish == 'true'
+      # Publishing stays off until the repository is ready to authenticate:
+      # either a Trusted Publisher entry for this repo on npmjs, or the
+      # NPM_TOKEN secret. Set the repository variable NPM_PUBLISH_ENABLED=true
+      # once one of them exists; until then a tag still runs the tests and
+      # reports the version, and skips this step instead of failing.
+      - if: steps.guard.outputs.publish == 'true' && vars.NPM_PUBLISH_ENABLED == 'true'
         run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN || secrets.npm_token }}
