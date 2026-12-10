@@ -1,0 +1,14 @@
+# One Host row: the sync service with its agent tools and its loopback API.
+# The GitHub token and the encryption passphrase are credential records
+# (`cloud-sync/default`), never fields in this file, so a snapshot of this
+# patch never carries them.
+- insert:
+    - id: cloud-sync
+      name: '@fuyu1993/dsh-cloud-sync'
+      config:
+        fileName: dsh-cloud-sync.json
+        apiBaseUrl: https://api.github.com
+        autoApply: true
+        autoInstall: true
+        applyConfigs: true
+        autoPush: false

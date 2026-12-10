@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cloud sync">
+  <defs>
+    <linearGradient id="cs-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6df6"/>
+      <stop offset="1" stop-color="#1b3fa8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#cs-bg)"/>
+  <path d="M22 38h20a7 7 0 0 0 .6-14 10 10 0 0 0-19.1-2.4A7.6 7.6 0 0 0 22 38z"
+        fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M26 44.5h12" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>
+  <path d="M31.5 25.5v10M31.5 25.5l-4 4M31.5 25.5l4 4" fill="none" stroke="#9dd0ff"
+        stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

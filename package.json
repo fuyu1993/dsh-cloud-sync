@@ -1,0 +1,70 @@
+{
+  "name": "@fuyu1993/dsh-cloud-sync",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Back up installed DSH plugin bundles, their configuration and their disabled rows to a private GitHub Gist, encrypted with a passphrase, and apply the snapshot automatically on another machine.",
+  "license": "MIT",
+  "author": "fuyu1993",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "backup",
+    "sync",
+    "gist",
+    "profile",
+    "restore"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./ui": "./ui.js",
+    "./client": "./client.js",
+    "./lib/crypto.js": "./lib/crypto.js",
+    "./lib/gist.js": "./lib/gist.js",
+    "./lib/snapshot.js": "./lib/snapshot.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "index.js",
+    "ui.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "package.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "slots"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fuyu1993/dsh-cloud-sync.git"
+  },
+  "homepage": "https://github.com/fuyu1993/dsh-cloud-sync#readme",
+  "bugs": {
+    "url": "https://github.com/fuyu1993/dsh-cloud-sync/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

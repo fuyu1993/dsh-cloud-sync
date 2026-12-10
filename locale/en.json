@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Cloud sync",
+    "description": "Encrypts this profile's installed plugin bundles, their configuration and their disabled rows into your own private GitHub Gist, and restores them on another machine: missing bundles are installed, configuration is written back, and rows that need a restart wait in a pending queue.",
+    "detail": "docs/DETAIL.md"
+  }
+}
